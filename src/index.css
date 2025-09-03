@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 感动中国主题设计系统 - 中国红主色调 */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+
+    /* 中国红主色调 */
+    --primary: 0 84% 60%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 0 100% 70%;
+    
+    /* 金色点缀 */
+    --secondary: 45 100% 51%;
+    --secondary-foreground: 0 0% 13%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 13%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 0 84% 60%;
+
+    /* 中国风渐变 */
+    --gradient-china: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 84% 45%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 51%), hsl(45 100% 40%));
+    --gradient-hero: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(0 84% 45%) 50%, hsl(0 74% 35%) 100%);
+    
+    /* 阴影效果 */
+    --shadow-china: 0 10px 30px -10px hsl(0 84% 60% / 0.3);
+    --shadow-gold: 0 5px 20px -5px hsl(45 100% 51% / 0.4);
+    --shadow-elegant: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
+    
+    /* 动效 */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    scroll-behavior: smooth;
+  }
+}
+
+ .honeycomb-container {
+            width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* 蜂巢网格样式 */
+        .honeycomb {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .honeycomb-row {
+            display: flex;
+            margin-bottom: -26px; /* 重叠六边形的高度部分 */
+        }
+        
+        .honeycomb-row.even {
+            transform: translateX(86.5px); /* 偶数行偏移，实现蜂巢效果 */
+        }
+        
+        .hexagon {
+            position: relative;
+            width: 173px; /* 六边形宽度 */
+            height: 200px; /* 六边形高度 */
+            margin: 0 1px; /* 微小间距避免重叠时的边框问题 */
+            background: linear-gradient(135deg, rgba(82, 70, 70, 0.15), rgba(110, 152, 164, 0.05));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            cursor: pointer;
+        }
+        
+        .hexagon:hover {
+            transform: scale(1.08) translateZ(10px);
+            z-index: 10;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hexagon i {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+        
+        .hexagon h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .hexagon p {
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: center;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1000px) {
+            .honeycomb-container {
+                width: 700px;
+            }
+            
+            .hexagon {
+                width: 138px;
+                height: 160px;
+            }
+            
+            .honeycomb-row.even {
+                transform: translateX(69px);
+            }
+            
+            .hexagon i {
+                font-size: 28px;
+            }
+            
+            .hexagon h3 {
+                font-size: 16px;
+            }
+            
+            .hexagon p {
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 750px) {
+            .honeycomb-container {
+                width: 520px;
+            }
+            
+            .hexagon {
+                width: 103px;
+                height: 120px;
+                padding: 15px 10px;
+            }
+            
+            .honeycomb-row.even {
+                transform: translateX(51.5px);
+            }
+            
+            .hexagon i {
+                font-size: 22px;
+                margin-bottom: 8px;
+            }
+            
+            .hexagon h3 {
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+            
+            .hexagon p {
+                font-size: 10px;
+                line-height: 1.2;
+            }
+        }
+        
+        @media (max-width: 550px) {
+            .honeycomb-container {
+                width: 340px;
+            }
+            
+            .honeycomb-row {
+                margin-bottom: -17px;
+            }
+            
+            .hexagon {
+                width: 68px;
+                height: 78px;
+                padding: 10px 5px;
+            }
+            
+            .honeycomb-row.even {
+                transform: translateX(34px);
+            }
+            
+            .hexagon i {
+                font-size: 14px;
+                margin-bottom: 3px;
+            }
+            
+            .hexagon h3 {
+                font-size: 10px;
+                margin-bottom: 2px;
+            }
+            
+            .hexagon p {
+                display: none;
+            }
+        }
+
+    .detailBord{
+        width: 49.4rem!important;
+    }    
+
+@layer components {
+  /* 中国风按钮样式 */
+  .btn-china {
+    @apply bg-primary text-primary-foreground;
+    background: var(--gradient-china);
+    box-shadow: var(--shadow-china);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-china:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  /* 横幅样式 */
+  .banner-china {
+    background: var(--gradient-hero);
+    box-shadow: var(--shadow-china);
+  }
+  
+  /* 滑动页面容器 */
+  .slide-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: auto;
+    height: 100vh;
+  }
+  
+  .slide-page {
+    scroll-snap-align: start;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* 人物卡片样式 */
+  .character-card {
+    background: linear-gradient(145deg, hsl(0 0% 100%), hsl(0 0% 95%));
+    border: 2px solid hsl(var(--border));
+    box-shadow: var(--shadow-elegant);
+    transition: var(--transition-bounce);
+  }
+  
+  .character-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-china);
+  }
+}
